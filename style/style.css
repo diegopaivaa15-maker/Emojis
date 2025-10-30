@@ -1,0 +1,128 @@
+:root{
+    --primary-color:#28293e;
+}
+
+body {
+    font-family: montserrat, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+   overflow: hidden;   /* nao vai mais escrola para baixo a pagina se fosse um projeto teria um problema de acessibilidade para usuario em telas pequenas */
+   background-image: radial-gradient(ellipse at 0 0,#fff8ce, #ffb61d);  /* o at 0 0 ele indica que vai começar o canto com 0 incial fica mais claro ellipse e para nao ser circular*/
+}
+
+ #wrapper{  /* tudo centralizado*/
+    width: 90%;
+    max-width: 1340px;
+    margin: auto;
+}
+
+.header_logo{
+    padding: 50px 0;
+}
+
+h1{
+    font-size: 3.2em;
+}
+
+ h1 strong{ /* editando meu h1*/
+    text-transform: uppercase;
+    color:brown;
+}
+
+ main{  /* deixar lado a lado meu h1 com os emoji*/
+    display: flex;
+    gap: 2rem;
+}
+
+main > *{  /*  vou pegar todo elemento que seja filho direto do meu flex e vou trabalhar com flex grow ele vai aumentar propocionalmente os dois foi suficiente para deixar igual vou por atalho */
+    /* flex-grow: 1; */
+    /* flex-basis: 0; */
+    flex: 1 0 0;
+}
+
+.upper{
+    text-transform: uppercase;
+}
+
+p{
+     font-weight: 300; /* deixar as fonte do p mais finas */
+}
+
+.form_barra{
+    display: flex;
+    gap: 1rem;
+}
+
+.form_barra input{
+    padding: 1rem;
+    border-radius: 5px;
+    font-family: inherit;
+    border: 1px solid var(--primary-color);
+    outline: none;
+}
+
+ .form_barra input[type=submit]{  /* editando o botão de buscar*/
+    background-color: rgb(0, 0, 0, .8);
+    color: white;
+    cursor:pointer;
+}
+
+.form_barra input[type=submit]::placeholder{
+    color: var(--primary-color);
+}
+
+.animation{
+    position: relative;
+}
+
+ .animation img{  /* todas as imagens ficaram juntas*/
+    position: absolute;
+}
+
+ .animation img:nth-child(1){ /* estou selecionando o primeirto filho a primeira imagem */
+    left: -50px;
+    top: 150px;
+    animation: topleft 2s infinite alternate; /* animando para flutuar junto com o @ de baixo  */
+}
+
+ .animation img:nth-child(2){ /* estou selecionando o segundo filho a segunda imagem ele foi para direita */
+    right: 10px;
+    top: 20px;
+    animation: topleft 3s .5s infinite alternate; /* animando para flutuar junto com o @ de baixo  */
+}
+
+.animation img:nth-child(3){ /* estou selecionando o terceiro filho a terceira imagem ele ficou centralizado*/
+    right: 0;
+    top: 0;
+    animation: topleft 3s .5s infinite alternate; /* animando para flutuar junto com o @ de baixo  */
+}
+
+ .animation img:nth-child(4){ /* estou selecionando a quarta filho a quarta imagem ele foi para esquerda*/
+    left: 100px;
+    bottom: -150px;
+    animation: topleft 4s .5s infinite alternate; /* animando para flutuar junto com o @ de baixo  */
+}
+
+ .animation img:nth-child(5){ /* estou selecionando o segundo filho a segunda imagem ele foi para esquerda*/
+    left: 100px;
+    top: -100px;
+    animation: topleft 3s infinite alternate; /* animando para flutuar junto com o @ de baixo  */
+}
+
+ .animation img:nth-child(6){ /* estou selecionando o segundo filho a segunda imagem ele foi para direita */
+    left: 400px;
+    bottom: -100px;
+    animation: topleft 4s infinite alternate; /* animando para flutuar junto com o @ de baixo  */
+}
+
+
+@keyframes topleft{
+    from{
+        transform: translate(0, 0);
+    }
+
+    to{
+        transform: translate(-10px, -30px);
+    }
+}
+
